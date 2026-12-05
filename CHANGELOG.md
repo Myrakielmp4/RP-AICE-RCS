@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0-alpha
+
+- Add a ChatterUI v0.10.0 native constant lorebook, preserving the full semantic RCS contract.
+- Add optional compact direct instruction mode to the offline composer for constrained fields, retaining explicit selection, validation and exact character-budget rejection.
+- Document FictionLab, DreamGen, HammerAI and Talemate instruction surfaces, with source references and scope limitations.
+- Preserve all previous native exports and the full manual prompt. Add ChatterUI format/parity and compact-mode tests; native platform testing remains pending.
+
 ## 0.4.0-alpha
 
 - Add an experimental executable AI Dungeon adapter for Library, Input, Context and Output tabs, reusing the 51-setting engine and eight profiles.

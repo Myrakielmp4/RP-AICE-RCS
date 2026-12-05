@@ -15,3 +15,13 @@ r=compile('balanced','detail=4','instruction','selected',20);assert(!r.ok);asser
 r=compile('balanced','language=fr dialogue_language=ja','restore','selected');assert(r.ok);assert(r.text.includes('language=fr'));assert(r.text.includes('dialogue_language=ja'));
 const html=fs.readFileSync(path.join(root,'tools/rcs-configurator.html'),'utf8');const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];assert.equal(scripts.length,1);new vm.Script(scripts[0][1]);assert(html.includes('51 settings'));assert(!html.includes('src="http'));assert(!html.includes('fetch('));
 console.log('Manual composer: PASS (51 settings, 8 profiles, validation, budget, generated HTML syntax)');
+
+r=compile('balanced','verbosity=2 ooc=0 narration_language=fr','compact','selected',300);
+assert(r.ok);assert.equal(r.count,3);assert(r.text.includes('75–150 words'));assert(r.text.includes('no unsolicited OOC'));assert(r.text.includes('narration_language=fr'));assert(r.text.includes('Unlisted preferences unchanged'));assert(r.text.includes('No inference changes'));assert(r.required<=300);
+assert(!compile('balanced','verbosity=2 ooc=0 narration_language=fr','compact','selected',r.required-1).ok);
+assert(compile('balanced','verbosity=2 ooc=0 narration_language=fr','compact','selected',r.required).ok);
+assert(!compile('balanced','','compact','selected').ok);
+assert(!compile('balanced','verbosity=0','compact','selected').ok);
+for(const [k,v] of Object.entries(config.defaults)){const c=compile('balanced',k+'='+v,'compact','selected');assert(c.ok,k);assert.equal(c.count,1);assert(!c.text.includes('undefined'),k);}
+for(const p of Object.keys(config.profiles)){const c=compile(p,'','compact','all');assert(c.ok,p);assert.equal(c.count,51);assert(!c.text.includes('undefined'),p);}
+console.log('Compact composer: PASS (small fields, all settings and profiles, exact budget and invalid input)');

@@ -8,13 +8,13 @@
 </style>
 </head>
 <body>
-<h1>Response Control System</h1><p>RP-AICE · v0.3.0-alpha · 51 settings · 8 profiles</p>
+<h1>Response Control System</h1><p>RP-AICE · v0.5.0-alpha · 51 settings · 8 profiles</p>
 <p class="note">Offline prompt composer. RCS supplies presentation preferences, never changes native inference settings. No network, account access or automatic installation. Your platform and model retain their own limits.</p>
 <fieldset><legend>Configuration</legend>
 <label for="profile">Profile</label><select id="profile"></select>
 <label for="overrides">Custom settings (optional)</label><textarea id="overrides" placeholder="verbosity=2 narration_language=fr ooc=0"></textarea><small>Single line; separate key=value pairs with spaces. See reference below. Overrides replace profile values.</small>
-<label for="mode">Output type</label><select id="mode"><option value="instruction">Direct instruction — paste into an instruction field</option><option value="director">SpicyChat Director Mode — append to your message</option><option value="restore">RCS restore command — for an installed RCS module</option></select>
-<label for="scope">Manual instruction scope</label><select id="scope"><option value="all">All 51 settings</option><option value="selected">Only profile keys and explicit custom settings</option></select><small>Selected mode deliberately leaves all unlisted dimensions to existing instructions. Restore always restores all defaults plus the preset and overrides.</small>
+<label for="mode">Output type</label><select id="mode"><option value="instruction">Direct instruction — paste into an instruction field</option><option value="compact">Compact direct instruction — small instruction fields</option><option value="director">SpicyChat Director Mode — append to your message</option><option value="restore">RCS restore command — for an installed RCS module</option></select>
+<label for="scope">Manual instruction scope</label><select id="scope"><option value="all">All 51 settings</option><option value="selected">Only profile keys and explicit custom settings</option></select><small>Selected mode deliberately leaves all unlisted dimensions to existing instructions. Compact mode uses abbreviated presentation guidance, not the full command contract. Restore always restores all defaults plus the preset and overrides.</small>
 <label for="budget">Remaining character budget (0 = no imposed limit)</label><input id="budget" type="number" min="0" step="1" value="0"><small>Use the actual remaining space after existing character, persona or other instructions. Over-budget output is refused, never shortened automatically.</small>
 <button id="generate" type="button">Generate</button></fieldset>
 <label for="output">Result</label><textarea id="output" readonly></textarea><p id="status" role="status" aria-live="polite"></p><button id="copy" type="button" disabled>Copy result</button>

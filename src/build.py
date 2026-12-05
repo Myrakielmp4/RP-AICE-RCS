@@ -63,3 +63,7 @@ build_portable(OUT, ent, config, W)
 # Experimental native AI Dungeon scenario hooks.
 from aidungeon import build_aidungeon
 build_aidungeon(OUT, config, W)
+
+# ChatterUI native lorebook carrier (v0.10.0 import schema).
+from chatterui import build_chatterui
+build_chatterui(OUT, ent)

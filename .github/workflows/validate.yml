@@ -31,3 +31,4 @@ jobs:
       - run: python tests/test_platforms.py
       - run: node tests/test_manual.js
       - run: node tests/test_aidungeon.js
+      - run: python tests/test_chatterui.py

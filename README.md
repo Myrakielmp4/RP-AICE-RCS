@@ -1,6 +1,6 @@
 # RP-AICE — Response Control System (RCS)
 
-**v0.4.0-alpha · 51 settings · 8 profiles**
+**v0.5.0-alpha · 51 settings · 8 profiles**
 
 RCS is an optional cross-platform module for AI roleplay. Customize response length, descriptive precision, immersion, OOC (out-of-character communication), pacing, languages, writing styles, mature themes and the presentation of existing game mechanics directly from chat.
 
@@ -22,6 +22,7 @@ Use only the native export intended for your platform, or the documented manual 
 | AICharacterCards | Numbered lorebook JSON | Candidate for the RP-AICE AICharacterCards import format; verify the constant entry is retained. |
 | Tipsy | World Book JSON (conditional) | Import into World Book; activate with an RCS command. Not always active. |
 | AI Dungeon | Four scenario scripting tabs (experimental) | Paste the matching Library, Input, Context and Output scripts; see the native integration below. |
+| ChatterUI 0.10.0+ | Native lorebook JSON | Import the ChatterUI book from Data Sources → Lorebooks; activate it for the intended chat. |
 
 The intended distribution location is `exports/<platform>/`. The current files are alpha candidates, pending real platform import and runtime tests. Each is standalone, with no external runtime dependencies. Do not combine RCS variants within one conversation. Verify coexistence with other scripts that modify the same context field.
 
@@ -52,10 +53,12 @@ For smaller fields or platforms that accept only per-reply instructions, use the
 
 1. Choose one of the eight profiles.
 2. Enter optional overrides such as `verbosity=2 narration_language=fr ooc=0`.
-3. Choose direct instructions, SpicyChat Director Mode, or a full RCS restore command.
+3. Choose full direct instructions, compact direct instructions for small fields, SpicyChat Director Mode, or a full RCS restore command.
 4. Choose all 51 settings or only the selected preset and explicitly overridden keys. In selected mode, unlisted preferences remain governed by existing instructions and model defaults.
 5. Set the actual remaining character budget, or use 0 if no limit is imposed. The composer refuses oversized output rather than silently truncating it.
 6. Copy the result into the corresponding platform field or chat control.
+
+Compact mode is a separate, deliberately abbreviated presentation snapshot, not an installed command parser or a replacement for the complete semantic contract. It includes every selected key, translates numeric levels into plain-language guidance and retains the native-settings, canon and player-agency boundaries. For example, choose Balanced, selected scope, compact, and `verbosity=2 ooc=0 narration_language=fr` with a 300-character budget. If a selected profile does not fit, choose Balanced and explicitly select fewer overrides; nothing is silently removed.
 
 The restore command is for an installed RCS module. The other modes generate direct model-facing preferences; they do not install command parsing, persist settings independently or automatically implement `/rcs once`. Replace the previous manual RCS block rather than stacking conflicting configurations.
 
@@ -68,10 +71,20 @@ The restore command is for an installed RCS module. The other modes generate dir
 | Caveduck | Choose a direct instruction and selected scope, then paste it into + → Player → User Note, preserving existing notes. The standard shared limit for Persona, User Note and active Widget is 2,500 characters (expandable to 4,000); enter the actual remaining budget. Do not copy all settings if they do not fit. |
 | Character.AI | For your own character, append the full block or a direct instruction to Definition (documented field maximum 32,000 characters, not a guarantee of effective context). Character.AI lorebooks use keywords only, even when the imported book was constant, so the shared World Info is not an always-active alternative. Platform rules and filtering remain in force. |
 | RedLine | In a story, append the full model-mediated block to Prompt Guideline (Pro) or the Guidelines section of the Basic Story prompt. Alternatively, create a reusable System Forge custom module targeting Guidelines and paste the block as its template. No JSON import schema has been qualified; see below. |
+| FictionLab | For a creator-owned scenario, add the complete instruction block to Custom Scenario Instructions if it fits. For an existing chat, use compact selected instructions in Custom LLM Instructions: the documented limits are 300 characters on Free and 1,000 on FictionLab+. The documentation recommends removing temporary instructions when their desired effect is reached. The chat field is a direct snapshot, not a command interpreter. |
+| DreamGen | Add the full block or direct snapshot to the scenario Style field, preserving the existing writing style. In the native editor, use Instruction for a temporary preference instead. DreamGen's `/sys` syntax is documented for SillyTavern presets, not a universal native website command. |
+| HammerAI | For a character you own, append the full block or a direct snapshot to System Prompt, retaining the existing base prompt. The documented lorebook import is keyword-based; constant activation has not been verified, so prefer the explicit instruction field. |
+| Talemate | Create or edit a scene-specific Writing Style template and choose it in World Editor → Scene → Settings (or the scene header). Use direct presentation preferences, not RCS command parsing. Director Instructions may guide the director separately if needed; they are not a guarantee of application to each actor or narrator. Do not edit sampler settings or replace task-specific system prompts. |
 
 Tipsy's JSON upload control is documented in its [creator editor](https://tipsychat.ai/create); its three-field entry layout is based on the [community format reference](https://spicychatrae.github.io/tipsy/beginners-guide/tipsy-json-guide.html), not an independently tested native import. Other source references: [Agnai vocabulary](https://agnai.guide/docs/vocabulary/), [AI Dungeon Plot settings](https://help.voyage.io/understanding-settings), [AI Dungeon scripting](https://help.voyage.io/scripting), [SpicyChat Director Mode](https://docs.spicychat.ai/product-guides/director-mode), [SpicyChat lorebooks](https://support.spicychat.ai/support/solutions/articles/153000260673-lorebooks), [Caveduck chat settings](https://docs.caveduck.io/en/articles/-Chat-Room-Settings-69acecf4), [Character.AI definition](https://support.character.ai/hc/en-us/articles/50609183646875-5-Character-Definition), [Character.AI lorebook import](https://support.character.ai/hc/en-us/articles/54347105439515-Importing-Lorebooks). Field limits and behavior can change; native testing remains required.
 
+Additional platform references: [FictionLab chat instructions](https://fictionlab.gitbook.io/fictionlab/getting-started/chatting-page), [scenario instructions](https://fictionlab.gitbook.io/fictionlab/detailed-guides/custom-scenario-instructions), [DreamGen scenario style](https://dreamgen.com/blog/articles/standout-dreamgen-scenarios-may-2026), [DreamGen native Instruction](https://dreamgen.com/tools/ai-story-generator), [HammerAI creator editor](https://www.hammerai.com/create), [Talemate scene writing style](https://vegu-ai.github.io/talemate/user-guide/scene-header/), [Talemate director instructions](https://vegu-ai.github.io/talemate/user-guide/world-editor/scene/direction/). These are documented instruction surfaces, not native runtime tests. Harpy's official model-control guide was not accessible for full verification; its custom-prompt route remains a candidate rather than a qualified installation.
+
 Other RP-AICE platforms without a qualified instruction surface or import/runtime contract remain unverified. Backyard AI's [official site](https://backyard.ai/docs/creating-characters/lorebooks) reports that it has shut down; no active service adapter is claimed.
+
+### ChatterUI — native constant lorebook
+
+The [ChatterUI export](exports/ChatterUI/Response%20Control%20System%20V0.5.0-alpha%20-%20ChatterUI%20Lorebook.json) follows the actual v0.10.0 [import schema](https://github.com/Vali-98/ChatterUI/blob/v0.10.0/lib/state/lorebooks/schema.ts). The [runtime source](https://github.com/Vali-98/ChatterUI/blob/v0.10.0/lib/engine/DataSources/lorebookSource.ts) explicitly matches constant entries even when they have no keywords and skips entries if they exceed the available budget. Import via Data Sources → Lorebooks and enable the book for the desired chat. Ensure the single constant entry and its full text fit the lorebook budget and remaining model context; otherwise it will be omitted. The configured 3,000-token lorebook budget is an initial allocation, not an inference parameter. Author Notes at chat or character scope provide a manual direct-instruction alternative (see [v0.10.0 release notes](https://github.com/Vali-98/ChatterUI/releases/tag/v0.10.0)). Use only one RCS carrier. Import structure and activation logic are source-verified; live import, storage and model behavior are not tested.
 
 ### AI Dungeon — experimental executable integration
 
@@ -305,13 +318,15 @@ Restore starts from defaults, applies supplied overrides and enables RCS. To res
 | vFlip | JavaScript embedded in lorebook | Replays accessible player-authored history. |
 | SillyTavern and compatible importers | Constant World Info entry | Model-mediated history only; no executable STscript. |
 | RisuAI | Native always-active lorebook | Model-mediated history only. |
+| ChatterUI | Native constant lorebook | Model-mediated history only; entry requires sufficient context. |
 | AICharacterCards | Numbered constant entry | Model-mediated history only; native import pending. |
 | Tipsy | Conditional World Book | Model-mediated only when triggered; no guaranteed continuous activation. |
 | AI Dungeon | Experimental JavaScript scenario hooks, or manual AI Instructions | Namespaced scenario state where retained; manual fallback is model-mediated. |
-| Agnai, Character.AI, RedLine | Manual instruction fields | Model-mediated history or manually maintained direct preferences. |
+| Agnai, Character.AI, RedLine, FictionLab, DreamGen, HammerAI | Manual instruction fields | Model-mediated history or manually maintained direct preferences. |
+| Talemate | Scene writing-style template | Manually maintained scene preferences; no command parser. |
 | SpicyChat, Caveduck | Direct instruction snapshots | Per-generation Director Mode or manually maintained User Note. |
 
-Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Version 0.3 adds a conditional Tipsy carrier and offline composer. Version 0.4 adds experimental AI Dungeon scenario hooks and documents the RedLine Guidelines/System Forge route. The original full instruction contract remains available, and manual selected mode is explicitly partial. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
+Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Version 0.3 adds a conditional Tipsy carrier and offline composer. Version 0.4 adds experimental AI Dungeon scenario hooks and documents the RedLine Guidelines/System Forge route. Version 0.5 adds ChatterUI's constant-entry format, an optional compact direct-instruction mode and four additional documented manual routes. The original full instruction contract remains available, and manual selected mode is explicitly partial. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
 
 When history is truncated or author metadata is unavailable, preference reconstruction may be incomplete. Restore from a known export rather than assuming permanent memory. The model may misunderstand a setting or deviate from requested length and formatting.
 
@@ -321,4 +336,4 @@ Normal roleplay is always free-form. Canon, player agency, creator constraints a
 
 RCS is maintained as part of the RP-AICE Suite. Report problems through GitHub Issues with the platform, RCS version, model if relevant, exact command, expected result and observed result. Remove personal data and private chat content.
 
-Native import files and complete native editor-tab scripts belong in exports; reusable manual text is in prompts, the standalone configurator is in tools, and development sources and tests remain separate. Build with `python src/build.py`; test with `node tests/test.js`, `python tests/test_lua.py`, `python tests/test_additional.py`, `python tests/test_platforms.py`, `node tests/test_manual.js`, and `node tests/test_aidungeon.js`. CI checks all generated exports and manual assets for reproducibility. Versioning uses semantic versioning with alpha/beta suffixes. No license has been selected; no additional redistribution or relicensing rights are implied.
+Native import files and complete native editor-tab scripts belong in exports; reusable manual text is in prompts, the standalone configurator is in tools, and development sources and tests remain separate. Build with `python src/build.py`; test with `node tests/test.js`, `python tests/test_lua.py`, `python tests/test_additional.py`, `python tests/test_platforms.py`, `node tests/test_manual.js`, `node tests/test_aidungeon.js`, and `python tests/test_chatterui.py`. CI checks all generated exports and manual assets for reproducibility. Versioning uses semantic versioning with alpha/beta suffixes. No license has been selected; no additional redistribution or relicensing rights are implied.
