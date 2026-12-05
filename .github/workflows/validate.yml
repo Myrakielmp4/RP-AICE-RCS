@@ -1,16 +1,25 @@
 name: Validate RCS
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify checked-out revision
+        run: |
+          actual="$(git rev-parse HEAD)"
+          echo "Expected: $GITHUB_SHA"
+          echo "Checked out: $actual"
+          test "$actual" = "$GITHUB_SHA"
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y liblua5.4-0
