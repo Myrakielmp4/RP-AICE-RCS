@@ -18,7 +18,6 @@ Use only the native export intended for your platform.
 | Saucepan | Playbook JSON | Import the playbook and associate it with the companion/chat where supported. |
 | vFlip | Lorebook JSON with embedded JavaScript | Import the lorebook, enable its script and attach it to the relevant character/world/chat as supported. |
 | SillyTavern | World Info JSON | Import World Info and activate it for the intended chat or character. |
-
 | RisuAI | Native v1 lorebook JSON | Import in the character or global lorebook editor; verify Always Active is enabled. |
 | AICharacterCards | Numbered lorebook JSON | Candidate for the RP-AICE AICharacterCards import format; verify the constant entry is retained. |
 
