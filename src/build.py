@@ -51,3 +51,7 @@ st=json.load(open(W/'templates'/'sillytavern.json')); st.update(name=NAME,descri
 for g,ks in groups.items():
  maxlen=sum(len(k)+1+ (15 if k in langs else max(map(len,E[k])) if k in E else 4) for k in ks)+len(ks)-1; assert maxlen<=200,(g,maxlen)
 print('parameters',len(D),'profiles',len(profiles),'SP instructions chars',len(sp['user_instructions']))
+
+# Additional model-mediated carriers, reusing the complete validated contract.
+from additional import build_additional
+build_additional(OUT, ent)

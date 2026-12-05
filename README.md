@@ -1,6 +1,6 @@
 # RP-AICE — Response Control System (RCS)
 
-**v0.1.0-alpha · 51 settings · 8 profiles**
+**v0.2.0-alpha · 51 settings · 8 profiles**
 
 RCS is an optional cross-platform module for AI roleplay. Customize response length, descriptive precision, immersion, OOC (out-of-character communication), pacing, languages, writing styles, mature themes and the presentation of existing game mechanics directly from chat.
 
@@ -19,7 +19,30 @@ Use only the native export intended for your platform.
 | vFlip | Lorebook JSON with embedded JavaScript | Import the lorebook, enable its script and attach it to the relevant character/world/chat as supported. |
 | SillyTavern | World Info JSON | Import World Info and activate it for the intended chat or character. |
 
+| RisuAI | Native v1 lorebook JSON | Import in the character or global lorebook editor; verify Always Active is enabled. |
+| AICharacterCards | Numbered lorebook JSON | Candidate for the RP-AICE AICharacterCards import format; verify the constant entry is retained. |
+
 The intended distribution location is `exports/<platform>/`. The current files are alpha candidates, pending real platform import and runtime tests. Each is standalone, with no external runtime dependencies. Do not combine RCS variants within one conversation. Verify coexistence with other scripts that modify the same context field.
+
+### Shared World Info import routes
+
+The existing SillyTavern export is also a candidate for platforms that document World Info import. Use that single file rather than installing duplicate adapters.
+
+| Platform | Import route | Required check |
+|---|---|---|
+| Rin Chat | Library → Lorebooks → Import | Attach to the selected chat; verify the constant entry. |
+| CharTale | My worlds → Import lorebook | Verify the imported entry is pinned. |
+| Character Agent | Settings → Manage Lorebooks → Import File | Verify the book is attached and always active. |
+| Chub AI | Lorebook import using compatible World Info JSON where available | Verify Constant and the full content are retained; otherwise create a constant entry from the existing content. |
+| Mega Nova | Character Studio → Lorebook import | Verify constant activation and full content; the format is documented, but retention is not yet tested. |
+
+These routes are compatibility candidates, not verified native runtime integrations. Documentation: [Rin Chat](https://rin.chat/guide/lorebooks/), [CharTale](https://chartale.app/import/lorebook), [Character Agent](https://characteragent.ai/guides/world-builder/), [Chub](https://docs.chub.ai/docs/advanced-setups/lorebooks), [Mega Nova](https://docs.meganova.ai/character-studio/character-features/lorebooks). RisuAI's native format is based on [its import/export implementation](https://github.com/kwaroran/Risuai/blob/main/src/ts/process/lorebook.svelte.ts).
+
+For every model-mediated carrier, the single always-active entry must fit within the available lorebook budget (the original semantic export suggests 3000 tokens; actual tokenizer and host limits vary). If the platform strips always-active entries, truncates the text, or requires keywords on every turn, do not claim continuous RCS support. A model-mediated entry cannot enforce command parsing or store settings outside the visible history.
+
+### Platforms without a verified reusable carrier
+
+Agnai, Tipsy, SpicyChat and Character.AI require separate qualification of always-active instructions and available field lengths; keyword-only lorebooks are not a substitute. AI Dungeon has scripting hooks, but its command interception and no-story-advance behavior need a separate adapter and real testing. RedLine and the other RP-AICE platforms remain unqualified. Where a platform provides a persistent instruction field with enough capacity, a creator may manually copy the semantic contract from the SillyTavern entry's `content` value, **without replacing existing character instructions**. This is a manual fallback, not an importable book or verified integration. If the full contract does not fit, do not truncate it silently.
 
 ## Quick start
 
@@ -229,9 +252,11 @@ Restore starts from defaults, applies supplied overrides and enables RCS. To res
 | JanitorAI | JavaScript, per-generation scenario injection | Replays accessible player-authored history. |
 | Saucepan | Lua playbook with declared variables | Playbook variables, subject to native storage/runtime behavior. |
 | vFlip | JavaScript embedded in lorebook | Replays accessible player-authored history. |
-| SillyTavern | Constant World Info entry | Model-mediated history only; no executable STscript. |
+| SillyTavern and compatible importers | Constant World Info entry | Model-mediated history only; no executable STscript. |
+| RisuAI | Native always-active lorebook | Model-mediated history only. |
+| AICharacterCards | Numbered constant entry | Model-mediated history only; native import pending. |
 
-Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
+Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
 
 When history is truncated or author metadata is unavailable, preference reconstruction may be incomplete. Restore from a known export rather than assuming permanent memory. The model may misunderstand a setting or deviate from requested length and formatting.
 

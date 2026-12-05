@@ -27,3 +27,4 @@ jobs:
       - run: git diff --exit-code -- exports src/config.json
       - run: node tests/test.js
       - run: python tests/test_lua.py
+      - run: python tests/test_additional.py
