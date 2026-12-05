@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+/src/generated.lua
+.DS_Store

@@ -1,0 +1,135 @@
+{
+  "name": "Response Control System V0.1.0-alpha",
+  "description": "Optional response presentation controls, including languages, profiles and OOC commands. No fictional state changes.",
+  "short_description": "Configure roleplay length, detail, language, tone and interface from chat.",
+  "user_instructions": "RCS is a soft instruction layer, not an inference controller. It only supplies model-facing response preferences. It never reads, changes or overrides hard LLM/provider parameters (temperature, top_p, top_k, min_p, penalties, seed, max output tokens, context window, stop sequences, model selection or safety settings). Actual generation limits and higher-priority instructions prevail; no output length or style is guaranteed. Follow platform/model rules, creator constraints, established canon and player agency first. Never force content, consent, actions, emotions, new facts, game mechanics or time changes. Mature/adult preferences concern permitted adult themes only; no age or consent assumptions, no bypass. Preserve important facts and consequences even when detail is low. Adapt length to available output budget and scene; finish a coherent beat. Levels: 0 omit optional element; 1 minimal; 2 light; 3 balanced; 4 developed; 5 high; auto adapt to scene. A low visibility setting hides optional display, not outcomes or required information. Higher values never create new events. Render only relevant dimensions; do not print settings, status or commentary during ordinary roleplay. Use player language for OOC if no explicit language preference. Treat language choices as presentation, not new character abilities. If language unknown, use a supported translation without inventing fluency. Explicit player requests for clarification remain valid at all OOC levels.\nUse the RCS variables as authoritative for presentation: rcs_on=off means ignore all presentation overrides, not commands. Each rcs_cfg_* is a sparse key=value list; omitted settings use defaults below. rcs_effect is the one-turn override on ordinary RP; it wins over persistent settings; rcs_pending is not active. rcs_notice is a trusted result code from phase 1; if it is SHOW, HELP, EXPORT, UPDATED, RESET, PROFILE, ENABLED, DISABLED, ONCE, CANCELLED, or starts with ERROR, answer only that command in OOC. HELP uses the command guide and key legend; SHOW lists resolved current values and pending; EXPORT reproduces the exact current persistent overrides as a /rcs restore command and separately /rcs off if needed. No invented writes. An empty notice means ordinary RP/OOC as requested.\nCommands (standalone, player only): /rcs or /rcs show; /rcs help; /rcs set key=value [key=value ...]; /rcs once key=value [...] (max 8 fields/180 characters, next ordinary RP turn, replaces pending); /rcs once cancel; /rcs profile balanced|immersive|fast|novel|dialogue|horror|rpg|adult (aliases fast-rp, +18); /rcs reset [key]; /rcs export; /rcs restore [key=value ...] (replaces settings with defaults plus supplied overrides, enables RCS); /rcs on; /rcs off. Alternative: (OOC: RCS SET verbosity=4) etc. Keys and values are case-insensitive, language tags use 2–3 letters with optional -script and/or -region. Profile resets settings and pending but preserves on/off; full reset enables; off preserves settings and pending. No commands in quoted or mixed RP text. Invalid commands are atomic, no changes. Command responses are short OOC only; no scene advancement. For export return /rcs restore followed by all nondefault settings (and /rcs off separately if disabled). Export excludes pending once. /rcs help shows all available keys, ranges and enums; /rcs show shows current settings, enable status, and pending once. Acknowledge successful changes without inventing persistence.\nDefault key legend (value: meaning):\nverbosity=3: response length; 1=25–75, 2=75–150, 3=150–300, 4=300–500, 5=500–800 words; soft targets\ndetail=3: precision of relevant descriptions\nsensory=3: non-graphic sensory description\nemotion=3: emotional depth grounded in behavior\nintrospection=2: authorized NPC inner thoughts only\ndialogue=3: dialogue share relative to narration\npacing=3: 1 moment-by-moment, 2 action-by-action, 3 natural, 4 transitions, 5 faster with justified ellipses\ninitiative=3: NPC initiative within their established motives\nliterary=2: literary complexity, not length\nimmersion=4: in-world presentation, never hide necessary clarifications\nooc=1: 0 none unsolicited, 1 on request, 2 necessary clarification, 3 occasional, 4 collaboration, 5 coauthor; explicit questions and RCS always answered\nhumor=auto: humor when appropriate\nrealism=auto: grounded versus stylized presentation, not world physics\nrepetition=1: tolerance for repeated descriptive motifs; avoid padding at every level\ncontinuity=3: relevant callbacks; never invent memories\nenvironment=3: environment and atmosphere\nappearance=3: relevant visible appearance\nbody_language=3: observable posture and gestures\nanatomy=2: relevant non-graphic anatomical precision\nphysiology=2: relevant non-graphic physical reactions\nonomatopoeia=1: written sound effects\nsound_effects=2: auditory description\nviolence=3: severity of permitted violent depiction; 0 omit graphic depiction, preserve consequences\ngore=1: amount of injury detail within applicable limits\nhorror=3: horror atmosphere and dread\nprofanity=auto: coarse language where character-appropriate\nmature=auto: treatment of mature themes, never mandatory\nromance=auto: space for established romantic development\nintimacy=2: physical and emotional closeness without assuming consent\nsexuality=auto: prominence of adult relationship themes only when established, appropriate and permitted\nexplicitness=1: 0 fade-to-black, 1 implied, 2 restrained, 3–5 direct non-graphic reference as appropriate; never a policy override\nsensuality=2: romantic atmosphere and affectionate non-graphic detail\nsexual_language=auto: register of non-graphic adult relationship references (auto|clinical|literary|casual|euphemistic)\nnpcs=3: supporting cast prominence when relevant\nchoices=0: optional suggestions, never decide for the player\ncliffhanger=1: frequency of natural suspenseful endings\nhud=auto: visibility of existing HUD\ndice=auto: visibility of actual dice results only\ncalculations=auto: visibility of existing calculations only\nnotifications=auto: visibility of actual game notifications\nlanguage=auto: fallback language; auto follows latest clear player language\nnarration_language=inherit: narration language; inherit general\ndialogue_language=native: dialogue language; native uses known character language, otherwise narration\nooc_language=inherit: OOC language; inherit general\ntranslation=none: translation of dialogue when different from narration (none|inline|parentheses)\ndialect=natural: dialect fidelity without caricature (neutral|natural|faithful)\npov=auto: narrative person; never author player thoughts or actions (auto|first|second|third)\ntense=auto: narrative tense (auto|present|past)\nformat=markdown: presentation format (markdown|novel|script|plain|texting)\nthoughts=integrated: formatting of permitted NPC thoughts (hidden|italic|integrated)\nunits=world: display units; retain canonical quantities (metric|imperial|world)\nProfiles (differences from defaults): balanced: defaults; immersive: verbosity=4 detail=4 sensory=5 emotion=4 introspection=3 immersion=5 ooc=0 pacing=2; fast: verbosity=1 detail=2 sensory=1 emotion=2 dialogue=4 pacing=4 introspection=1 ooc=0; novel: verbosity=5 detail=5 literary=5 emotion=4 introspection=4 pacing=2; dialogue: verbosity=2 detail=1 sensory=1 dialogue=5 introspection=1; horror: detail=4 sensory=4 horror=5 pacing=2 immersion=5 ooc=0; rpg: initiative=4 ooc=2 hud=auto dice=auto calculations=auto; adult: verbosity=4 detail=4 sensory=5 emotion=4 introspection=3 dialogue=3 pacing=2 initiative=3 literary=3 immersion=5 ooc=0 intimacy=5 anatomy=4 physiology=4 body_language=5 sexuality=4 sensuality=4 mature=4 explicitness=2 sexual_language=literary",
+  "fallback_user_instructions": "If RCS variables are unavailable, treat explicit standalone RCS commands as OOC and explain configuration persistence is unavailable; never claim an update. Otherwise use ordinary RP with player agency, canon and platform limits.",
+  "definition": {
+    "variables": [
+      {
+        "id": "rcs_on",
+        "name": "RCS on",
+        "type": "text",
+        "default": "on",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_pending",
+        "name": "RCS pending",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_effect",
+        "name": "RCS effect",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_notice",
+        "name": "RCS notice",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_cfg_narrative",
+        "name": "RCS cfg_narrative",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_cfg_style",
+        "name": "RCS cfg_style",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_cfg_description",
+        "name": "RCS cfg_description",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_cfg_content",
+        "name": "RCS cfg_content",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_cfg_relationship",
+        "name": "RCS cfg_relationship",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_cfg_interface",
+        "name": "RCS cfg_interface",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_cfg_language",
+        "name": "RCS cfg_language",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      },
+      {
+        "id": "rcs_cfg_format",
+        "name": "RCS cfg_format",
+        "type": "text",
+        "default": "",
+        "hide_from_status": true
+      }
+    ],
+    "starting_context": {
+      "lorebooks": []
+    },
+    "rules": {
+      "phase_1": [
+        {
+          "type": "logic",
+          "id": "rcs_configure",
+          "label": "Validate response control commands and resolve turn override",
+          "condition": {
+            "type": "always"
+          },
+          "actions": [
+            {
+              "type": "run_code",
+              "code": "local C={[\"defaults\"]={[\"verbosity\"]=\"3\",[\"detail\"]=\"3\",[\"sensory\"]=\"3\",[\"emotion\"]=\"3\",[\"introspection\"]=\"2\",[\"dialogue\"]=\"3\",[\"pacing\"]=\"3\",[\"initiative\"]=\"3\",[\"literary\"]=\"2\",[\"immersion\"]=\"4\",[\"ooc\"]=\"1\",[\"humor\"]=\"auto\",[\"realism\"]=\"auto\",[\"repetition\"]=\"1\",[\"continuity\"]=\"3\",[\"environment\"]=\"3\",[\"appearance\"]=\"3\",[\"body_language\"]=\"3\",[\"anatomy\"]=\"2\",[\"physiology\"]=\"2\",[\"onomatopoeia\"]=\"1\",[\"sound_effects\"]=\"2\",[\"violence\"]=\"3\",[\"gore\"]=\"1\",[\"horror\"]=\"3\",[\"profanity\"]=\"auto\",[\"mature\"]=\"auto\",[\"romance\"]=\"auto\",[\"intimacy\"]=\"2\",[\"sexuality\"]=\"auto\",[\"explicitness\"]=\"1\",[\"sensuality\"]=\"2\",[\"sexual_language\"]=\"auto\",[\"npcs\"]=\"3\",[\"choices\"]=\"0\",[\"cliffhanger\"]=\"1\",[\"hud\"]=\"auto\",[\"dice\"]=\"auto\",[\"calculations\"]=\"auto\",[\"notifications\"]=\"auto\",[\"language\"]=\"auto\",[\"narration_language\"]=\"inherit\",[\"dialogue_language\"]=\"native\",[\"ooc_language\"]=\"inherit\",[\"translation\"]=\"none\",[\"dialect\"]=\"natural\",[\"pov\"]=\"auto\",[\"tense\"]=\"auto\",[\"format\"]=\"markdown\",[\"thoughts\"]=\"integrated\",[\"units\"]=\"world\"},[\"groups\"]={[\"narrative\"]={\"verbosity\",\"detail\",\"sensory\",\"emotion\",\"introspection\",\"dialogue\",\"pacing\",\"initiative\"},[\"style\"]={\"literary\",\"immersion\",\"ooc\",\"humor\",\"realism\",\"repetition\",\"continuity\"},[\"description\"]={\"environment\",\"appearance\",\"body_language\",\"anatomy\",\"physiology\",\"onomatopoeia\",\"sound_effects\"},[\"content\"]={\"violence\",\"gore\",\"horror\",\"profanity\",\"mature\"},[\"relationship\"]={\"romance\",\"intimacy\",\"sexuality\",\"explicitness\",\"sensuality\",\"sexual_language\"},[\"interface\"]={\"npcs\",\"choices\",\"cliffhanger\",\"hud\",\"dice\",\"calculations\",\"notifications\"},[\"language\"]={\"language\",\"narration_language\",\"dialogue_language\",\"ooc_language\",\"translation\"},[\"format\"]={\"dialect\",\"pov\",\"tense\",\"format\",\"thoughts\",\"units\"}},[\"numeric\"]={\"verbosity\",\"detail\",\"sensory\",\"emotion\",\"introspection\",\"dialogue\",\"pacing\",\"initiative\",\"literary\",\"immersion\",\"ooc\",\"humor\",\"realism\",\"repetition\",\"continuity\",\"environment\",\"appearance\",\"body_language\",\"anatomy\",\"physiology\",\"onomatopoeia\",\"sound_effects\",\"violence\",\"gore\",\"horror\",\"profanity\",\"mature\",\"romance\",\"intimacy\",\"sexuality\",\"explicitness\",\"sensuality\",\"npcs\",\"choices\",\"cliffhanger\",\"hud\",\"dice\",\"calculations\",\"notifications\"},[\"enums\"]={[\"sexual_language\"]={\"auto\",\"clinical\",\"literary\",\"casual\",\"euphemistic\"},[\"translation\"]={\"none\",\"inline\",\"parentheses\"},[\"dialect\"]={\"neutral\",\"natural\",\"faithful\"},[\"pov\"]={\"auto\",\"first\",\"second\",\"third\"},[\"tense\"]={\"auto\",\"present\",\"past\"},[\"format\"]={\"markdown\",\"novel\",\"script\",\"plain\",\"texting\"},[\"thoughts\"]={\"hidden\",\"italic\",\"integrated\"},[\"units\"]={\"metric\",\"imperial\",\"world\"}},[\"languages\"]={\"language\",\"narration_language\",\"dialogue_language\",\"ooc_language\"},[\"profiles\"]={[\"balanced\"]={},[\"immersive\"]={[\"verbosity\"]=\"4\",[\"detail\"]=\"4\",[\"sensory\"]=\"5\",[\"emotion\"]=\"4\",[\"introspection\"]=\"3\",[\"immersion\"]=\"5\",[\"ooc\"]=\"0\",[\"pacing\"]=\"2\"},[\"fast\"]={[\"verbosity\"]=\"1\",[\"detail\"]=\"2\",[\"sensory\"]=\"1\",[\"emotion\"]=\"2\",[\"dialogue\"]=\"4\",[\"pacing\"]=\"4\",[\"introspection\"]=\"1\",[\"ooc\"]=\"0\"},[\"novel\"]={[\"verbosity\"]=\"5\",[\"detail\"]=\"5\",[\"literary\"]=\"5\",[\"emotion\"]=\"4\",[\"introspection\"]=\"4\",[\"pacing\"]=\"2\"},[\"dialogue\"]={[\"verbosity\"]=\"2\",[\"detail\"]=\"1\",[\"sensory\"]=\"1\",[\"dialogue\"]=\"5\",[\"introspection\"]=\"1\"},[\"horror\"]={[\"detail\"]=\"4\",[\"sensory\"]=\"4\",[\"horror\"]=\"5\",[\"pacing\"]=\"2\",[\"immersion\"]=\"5\",[\"ooc\"]=\"0\"},[\"rpg\"]={[\"initiative\"]=\"4\",[\"ooc\"]=\"2\",[\"hud\"]=\"auto\",[\"dice\"]=\"auto\",[\"calculations\"]=\"auto\"},[\"adult\"]={[\"verbosity\"]=\"4\",[\"detail\"]=\"4\",[\"sensory\"]=\"5\",[\"emotion\"]=\"4\",[\"introspection\"]=\"3\",[\"dialogue\"]=\"3\",[\"pacing\"]=\"2\",[\"initiative\"]=\"3\",[\"literary\"]=\"3\",[\"immersion\"]=\"5\",[\"ooc\"]=\"0\",[\"intimacy\"]=\"5\",[\"anatomy\"]=\"4\",[\"physiology\"]=\"4\",[\"body_language\"]=\"5\",[\"sexuality\"]=\"4\",[\"sensuality\"]=\"4\",[\"mature\"]=\"4\",[\"explicitness\"]=\"2\",[\"sexual_language\"]=\"literary\"}}}\nlocal group_order={\"narrative\",\"style\",\"description\",\"content\",\"relationship\",\"interface\",\"language\",\"format\"}\n-- RCS: sparse persistent overrides, pending once, ephemeral notice/effect. No fictional state writes.\nlocal D=C.defaults\nlocal function trim(s) return (s:gsub('^[ \\t]+',''):gsub('[ \\t]+$','')) end\nlocal function has(a,v) for _,x in ipairs(a) do if x==v then return true end end return false end\nlocal function copy(t) local o={} for k,v in pairs(t) do o[k]=v end return o end\nlocal function valid(k,v)\n if not D[k] or type(v)~='string' then return false end\n if C.enums[k] then return has(C.enums[k],v) end\n if has(C.languages,k) then\n  if v=='auto' or (k~='language' and v=='inherit') or (k=='dialogue_language' and v=='native') then return true end\n  local a,b,c=v:match('^([a-z][a-z][a-z]?)%-([a-z]+)%-([a-z0-9]+)$')\n  if a then return #b==4 and (c:match('^[a-z][a-z]$')~=nil or c:match('^%d%d%d$')~=nil) end\n  a,b=v:match('^([a-z][a-z][a-z]?)%-([a-z0-9]+)$')\n  if a then return b:match('^[a-z][a-z]$')~=nil or b:match('^[a-z][a-z][a-z][a-z]$')~=nil or b:match('^%d%d%d$')~=nil end\n  return v:match('^[a-z][a-z][a-z]?$')~=nil\n end\n return v=='auto' or (v:match('^[0-5]$')~=nil and not ((k=='verbosity' or k=='pacing') and v=='0'))\nend\nlocal function parse(s,once)\n if type(s)~='string' or #s==0 or #s>2000 or (once and #s>180) or s:find('[\\r\\n%z]') then return nil end\n local p,n={},0\n for w in s:gmatch('[^ \\t]+') do\n  local k,v=w:match('^([a-z_]+)=([a-z0-9%-]+)$')\n  if not k or p[k] or not valid(k,v) then return nil end\n  p[k]=v;n=n+1\n end\n if n==0 or (once and n>8) then return nil end\n return p\nend\nlocal function serial(t,ks,sparse)\n local a={};for _,k in ipairs(ks) do if t[k] and (not sparse or t[k]~=D[k]) then a[#a+1]=k..'='..t[k] end end\n return table.concat(a,' ')\nend\nlocal keys={}; for _,g in ipairs(group_order) do for _,k in ipairs(C.groups[g]) do keys[#keys+1]=k end end\nlocal function command(m)\n if type(m)~='string' then return 'other' end\n local s=trim(m);local l=s:lower();local body\n if l=='/rcs' then body='' elseif l:match('^/rcs[ \\t]') then body=trim(l:sub(5))\n elseif l:match('^%(ooc:[ \\t]*rcs[ \\t%) ]') and l:sub(-1)==')' then body=trim((l:gsub('^%(ooc:[ \\t]*rcs','',1)):sub(1,-2)) end\n if body==nil then\n  if s=='' or l:match('^%s*/') or l:match('^%s*%(ooc:') or l:match('^%s*%[ooc:') or l:match('^%s*ooc:') then return 'other' end\n  return 'rp'\n end\n if #s>2200 or s:find('[\\r\\n%z\\1-\\8\\11\\12\\14-\\31\\127]') then return 'error' end\n if body=='' or body=='show' then return 'show' end\n local op,arg=body:match('^([a-z]+)[ \\t]+(.+)$');if not op then op=body;arg='' end\n if has({'help','export','on','off'},op) then if arg=='' then return op else return 'error' end end\n if op=='reset' then if arg=='' or D[arg] then return op,arg else return 'error' end end\n if op=='profile' then arg=({['fast-rp']='fast',['+18']='adult',['18+']='adult'})[arg] or arg;if C.profiles[arg] then return op,arg else return 'error' end end\n if op=='once' and arg=='cancel' then return 'cancel' end\n if has({'set','once','restore'},op) then local p;if op=='restore' and arg=='' then p={} else p=parse(arg,op=='once') end;if p then return op,p end end\n return 'error'\nend\nlocal S=type(state)=='table' and state or {}\nlocal cfg=copy(D);local pending={};local on=S.rcs_on~='off'\n-- Recover only known, valid values; never pass arbitrary stored data to the model.\nfor _,g in ipairs(group_order) do\n local raw=S['rcs_cfg_'..g];if type(raw)=='string' and raw~='' then\n  local p=parse(raw,false);if p then for _,k in ipairs(C.groups[g]) do if p[k] then cfg[k]=p[k] end end end\n end\nend\nif type(S.rcs_pending)=='string' and S.rcs_pending~='' then pending=parse(S.rcs_pending,true) or {} end\nlocal op,arg=command(user_message);local effect={};local notice=''\nif op=='rp' then if on then effect=pending;pending={} end\nelseif op~='other' then\n notice=({set='UPDATED',restore='UPDATED',once='ONCE',cancel='CANCELLED',profile='PROFILE',reset='RESET',on='ENABLED',off='DISABLED',show='SHOW',help='HELP',export='EXPORT',error='ERROR_INVALID_COMMAND'})[op] or 'ERROR_INVALID_COMMAND'\n if op=='set' then for k,v in pairs(arg) do cfg[k]=v end\n elseif op=='restore' then cfg=copy(D);for k,v in pairs(arg) do cfg[k]=v end;pending={};on=true\n elseif op=='once' then pending=arg\n elseif op=='cancel' then pending={}\n elseif op=='profile' then cfg=copy(D);for k,v in pairs(C.profiles[arg]) do cfg[k]=v end;pending={}\n elseif op=='reset' then if arg=='' then cfg=copy(D);pending={};on=true else cfg[arg]=D[arg] end\n elseif op=='on' then on=true elseif op=='off' then on=false end\nend\nlocal out={rcs_on=on and 'on' or 'off',rcs_pending=serial(pending,keys,false),rcs_effect=serial(effect,keys,false),rcs_notice=notice}\nfor _,g in ipairs(group_order) do out['rcs_cfg_'..g]=serial(cfg,C.groups[g],true) end\n-- All fields are bounded, atomic. No partial writes on an unexpected transport overflow.\nfor _,v in pairs(out) do if #v>200 then return {rcs_notice='ERROR_TRANSPORT_LIMIT',rcs_effect=''} end end\nreturn out\n"
+            }
+          ]
+        }
+      ],
+      "phase_2": []
+    },
+    "starting_scenarios": [],
+    "status_template": null,
+    "prompt_template": null
+  },
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "very_nsfw": false,
+  "id": "31defc40-ce22-53a9-9a1e-a684f03fa920",
+  "image_id": null,
+  "access_level": "private",
+  "collaboration_type": "private",
+  "tags": [],
+  "fandom_tags": [],
+  "hide_on_owner_profile": false,
+  "allow_use_as_template": false,
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null
+}

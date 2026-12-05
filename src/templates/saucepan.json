@@ -1,0 +1,23 @@
+{
+  "name": "Response Control System V0.1.0-alpha",
+  "description": "Optional response presentation controls, including languages, profiles and OOC commands. No fictional state changes.",
+  "short_description": "Configure roleplay length, detail, language, tone and interface from chat.",
+  "user_instructions": "",
+  "fallback_user_instructions": "",
+  "definition": {},
+  "lorebooks": [],
+  "lorebook_ids": [],
+  "very_nsfw": false,
+  "id": "31defc40-ce22-53a9-9a1e-a684f03fa920",
+  "image_id": null,
+  "access_level": "private",
+  "collaboration_type": "private",
+  "tags": [],
+  "fandom_tags": [],
+  "hide_on_owner_profile": false,
+  "allow_use_as_template": false,
+  "definition_protection": "open",
+  "image_crop_zoom": null,
+  "image_crop_x": null,
+  "image_crop_y": null
+}

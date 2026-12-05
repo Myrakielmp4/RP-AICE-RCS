@@ -1,0 +1,22 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const root=path.join(__dirname,'..','exports');const get=(d)=>path.join(root,d,fs.readdirSync(path.join(root,d))[0]);
+const user=message=>({role:'user',message}); const ai=message=>({role:'assistant',message});
+function jai(h,scenario='Original scenario',count=h.length){let context={chat:{last_messages:h,last_message:h.at(-1),message_count:count},character:{scenario}};vm.runInNewContext(fs.readFileSync(get('JanitorAI'),'utf8'),{context});return context.character.scenario;}
+let h=[user('/rcs set verbosity=4 ooc=0'),ai('OK'),user('Hello')];let s=jai(h);assert(s.includes('verbosity=4'));assert(s.includes('ooc=0'));assert(s.includes('never reads, changes or overrides hard LLM/provider parameters'));assert(s.startsWith('Original scenario'));
+assert.equal(jai(h,s).match(/\[\[RP-AICE::RCS::BEGIN\]\]/g).length,1);
+assert(jai([user('/rcs set verbosity=4'),user('/rcs set verbosity=2 invalid=4'),user('/rcs show')]).includes('verbosity=4'));
+assert(jai([user('/rcs once verbosity=5'),user('/rcs show'),user('RP')]).includes('verbosity=5'));
+assert(jai([user('/rcs once verbosity=5'),user('RP'),user('Again')]).includes('verbosity=3'));
+assert(jai([user('/rcs off'),user('RP')])==='Original scenario');
+assert(jai([user('/rcs set verbosity=4'),user('/rcs off'),user('/rcs on'),user('RP')]).includes('verbosity=4'));
+assert(jai([user('/rcs profile adult'),user('RP')]).includes('intimacy=5'));
+assert(jai([user('/rcs profile +18'),user('/rcs reset'),user('RP')]).includes('intimacy=2'));
+assert(jai([user('/rcs restore language=fr dialogue_language=ja'),user('RP')]).includes('dialogue_language=ja'));
+assert(jai([ai('/rcs set verbosity=5'),user('RP')]).includes('verbosity=3'));
+assert(jai([user('He says "/rcs off"')]).includes('verbosity=3'));
+assert(jai([user('(OOC: RCS SET verbosity=4)'),user('RP')]).includes('verbosity=4'));
+assert(jai([user('/rcs set verbosity=4'),user('/rcs export')]).includes('/rcs restore verbosity=4'));
+assert(jai([user('/rcs show')],'Original scenario',20).includes('Only available history was replayed'));
+assert.equal(jai([ai('/rcs set verbosity=5')]),'Original scenario');
+let x=JSON.parse(fs.readFileSync(get('vFlip'),'utf8'));let c={};vm.runInNewContext(x.entries[0].scriptSource,c);let state={preserve:7};let v=c.run({recentMessages:h,state,messageCount:h.length});assert(v.text.includes('verbosity=4'));assert.strictEqual(v.state,state);assert(c.run({recentMessages:[user('/rcs off'),user('RP')],state}).text==='');assert(c.run({recentMessages:[ai('/rcs off')],state}).text==='');
+console.log('JS simulated checks: PASS');

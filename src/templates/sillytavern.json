@@ -1,0 +1,28 @@
+{
+  "name": "Response Control System V0.1.0-alpha",
+  "description": "Model-mediated RCS fallback; history-bound only, no executable state or storage.",
+  "scan_depth": 4,
+  "token_budget": 3000,
+  "recursive_scanning": false,
+  "entries": {
+    "0": {
+      "uid": 0,
+      "key": [],
+      "keysecondary": [],
+      "comment": "RCS — Model-mediated response controls",
+      "content": "",
+      "constant": true,
+      "selective": false,
+      "order": 100,
+      "position": 1,
+      "disable": false,
+      "addMemo": true,
+      "excludeRecursion": true,
+      "preventRecursion": true,
+      "probability": 100,
+      "useProbability": true,
+      "displayIndex": 0,
+      "matchWholeWords": true
+    }
+  }
+}

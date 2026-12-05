@@ -1,0 +1,28 @@
+{
+  "schema": "vflip_lorebook_v1",
+  "schema_version": 1,
+  "name": "Response Control System V0.1.0-alpha",
+  "description": "Optional chat response controls. User commands reconstructed from available history; no fictional state writes.",
+  "scan_depth": 4,
+  "token_budget": 2200,
+  "min_activations": null,
+  "max_recursion_steps": 0,
+  "entries": [
+    {
+      "title": "RCS — Response Control Engine",
+      "content": "",
+      "contentKind": "script",
+      "scriptSource": "",
+      "activation": "constant",
+      "keys": [],
+      "probability": 100,
+      "minMessages": 0,
+      "priority": 4,
+      "revealMinCloseness": 0,
+      "position": 0,
+      "enabled": true,
+      "chapter": "Response Control",
+      "insertionOrder": 0
+    }
+  ]
+}
