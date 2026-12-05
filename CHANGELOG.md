@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0-alpha
+
+- Add an experimental TavernAI 2 PM Script configuration panel and read-only pre-generation Macro, with chat-scoped validated preferences using the shared 51-setting engine and eight profiles.
+- Keep configuration outside the roleplay message input; do not generate responses, rewrite history or change inference settings. Automatic once is not supported until safe turn semantics are qualified.
+- Add mock-host regression tests for command validation, preference storage, write verification, errors, stale callbacks and read-only prompt injection. Preserve all earlier exports and manual routes. Native platform tests remain pending.
+
 ## 0.6.0-alpha
 
 - Add the documented CrushOn World Card v1.0 import format with a single Always-on Rules note and the complete semantic contract.

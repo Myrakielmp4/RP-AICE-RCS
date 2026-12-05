@@ -71,3 +71,7 @@ build_chatterui(OUT, ent)
 # CrushOn native World Card v1.0 import carrier.
 from crushon import build_crushon
 build_crushon(OUT, ent)
+
+# TavernAI 2 experimental native PM Script + read-only macro.
+from tavernai import build_tavernai
+build_tavernai(OUT, config, W)
