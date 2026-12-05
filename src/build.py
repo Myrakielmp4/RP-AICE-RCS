@@ -59,3 +59,7 @@ build_additional(OUT, ent)
 # Conditional import and offline/manual configuration assets.
 from portable import build_portable
 build_portable(OUT, ent, config, W)
+
+# Experimental native AI Dungeon scenario hooks.
+from aidungeon import build_aidungeon
+build_aidungeon(OUT, config, W)

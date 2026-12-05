@@ -1,6 +1,6 @@
 # RP-AICE — Response Control System (RCS)
 
-**v0.3.0-alpha · 51 settings · 8 profiles**
+**v0.4.0-alpha · 51 settings · 8 profiles**
 
 RCS is an optional cross-platform module for AI roleplay. Customize response length, descriptive precision, immersion, OOC (out-of-character communication), pacing, languages, writing styles, mature themes and the presentation of existing game mechanics directly from chat.
 
@@ -21,6 +21,7 @@ Use only the native export intended for your platform, or the documented manual 
 | RisuAI | Native v1 lorebook JSON | Import in the character or global lorebook editor; verify Always Active is enabled. |
 | AICharacterCards | Numbered lorebook JSON | Candidate for the RP-AICE AICharacterCards import format; verify the constant entry is retained. |
 | Tipsy | World Book JSON (conditional) | Import into World Book; activate with an RCS command. Not always active. |
+| AI Dungeon | Four scenario scripting tabs (experimental) | Paste the matching Library, Input, Context and Output scripts; see the native integration below. |
 
 The intended distribution location is `exports/<platform>/`. The current files are alpha candidates, pending real platform import and runtime tests. Each is standalone, with no external runtime dependencies. Do not combine RCS variants within one conversation. Verify coexistence with other scripts that modify the same context field.
 
@@ -62,14 +63,37 @@ The restore command is for an installed RCS module. The other modes generate dir
 |---|---|
 | Tipsy | Import the [Tipsy World Book](exports/Tipsy/Response%20Control%20System%20V0.3.0-alpha%20-%20Tipsy%20World%20Book.json) using World Book → Upload JSON. This is a **conditional** keyword-triggered carrier, not an always-active book. Use a standalone RCS command to activate it; restore from a saved command if the book/history is no longer visible. For a persistent model-mediated installation, append the complete instruction block to the character's Instructions/Personality or story Background, where capacity permits. Use one method, not both. |
 | Agnaistic (Agnai) | Append the full block to the Insert/Depth Prompt or suitable existing character post-history instruction. Verify the prompt template actually includes it and that it does not replace other instructions. Memory books are keyword-triggered; do not treat them as always active. |
-| AI Dungeon | In the Adventure or Scenario Plot settings, append the full block to AI Instructions. Use Story mode for a standalone OOC command if testing model-mediated commands; the host may still store an action or generate text. Prefer updating a direct configuration snapshot in AI Instructions when no story advancement is required. No executable RCS adapter is shipped yet: the official script API documents a visible error when stopping generation in the input hook, so cancellation and state retention need real native qualification. |
+| AI Dungeon | In the Adventure or Scenario Plot settings, append the full block to AI Instructions. Use Story mode for a standalone OOC command if testing model-mediated commands; the host may still store an action or generate text. Prefer updating a direct configuration snapshot in AI Instructions when no story advancement is required. An experimental native scenario adapter is now available as an alternative to this manual route; see the native integration below. |
 | SpicyChat | Choose Director Mode in the configurator, preferably a selected scope with a small number of important preferences. Append the resulting `/cmd` line to a normal RP message on a separate line. It is a direct instruction for generation, not a persistent RCS command or hard token setting. Repeat when needed; do not assume future replies retain it. Keyword lorebooks are not a permanent replacement. |
 | Caveduck | Choose a direct instruction and selected scope, then paste it into + → Player → User Note, preserving existing notes. The standard shared limit for Persona, User Note and active Widget is 2,500 characters (expandable to 4,000); enter the actual remaining budget. Do not copy all settings if they do not fit. |
 | Character.AI | For your own character, append the full block or a direct instruction to Definition (documented field maximum 32,000 characters, not a guarantee of effective context). Character.AI lorebooks use keywords only, even when the imported book was constant, so the shared World Info is not an always-active alternative. Platform rules and filtering remain in force. |
+| RedLine | In a story, append the full model-mediated block to Prompt Guideline (Pro) or the Guidelines section of the Basic Story prompt. Alternatively, create a reusable System Forge custom module targeting Guidelines and paste the block as its template. No JSON import schema has been qualified; see below. |
 
 Tipsy's JSON upload control is documented in its [creator editor](https://tipsychat.ai/create); its three-field entry layout is based on the [community format reference](https://spicychatrae.github.io/tipsy/beginners-guide/tipsy-json-guide.html), not an independently tested native import. Other source references: [Agnai vocabulary](https://agnai.guide/docs/vocabulary/), [AI Dungeon Plot settings](https://help.voyage.io/understanding-settings), [AI Dungeon scripting](https://help.voyage.io/scripting), [SpicyChat Director Mode](https://docs.spicychat.ai/product-guides/director-mode), [SpicyChat lorebooks](https://support.spicychat.ai/support/solutions/articles/153000260673-lorebooks), [Caveduck chat settings](https://docs.caveduck.io/en/articles/-Chat-Room-Settings-69acecf4), [Character.AI definition](https://support.character.ai/hc/en-us/articles/50609183646875-5-Character-Definition), [Character.AI lorebook import](https://support.character.ai/hc/en-us/articles/54347105439515-Importing-Lorebooks). Field limits and behavior can change; native testing remains required.
 
-RedLine and other RP-AICE platforms without a qualified instruction surface or import/runtime contract remain unverified. Backyard AI's [official site](https://backyard.ai/docs/creating-characters/lorebooks) reports that it has shut down; no active service adapter is claimed.
+Other RP-AICE platforms without a qualified instruction surface or import/runtime contract remain unverified. Backyard AI's [official site](https://backyard.ai/docs/creating-characters/lorebooks) reports that it has shut down; no active service adapter is claimed.
+
+### AI Dungeon — experimental executable integration
+
+For scenarios you own, enable scenario scripting in the editor and paste the four corresponding files from [exports/AI Dungeon](exports/AI%20Dungeon) into the Library, Input, Context and Output tabs. They are the contents of native editor tabs, not a single import file. If you already have scripts, merge the library and hook calls rather than replacing unrelated code; test the resulting integration before playing. Do not also install the manual prompt.
+
+- Use Story mode for a raw standalone command, such as `/rcs profile novel` or `/rcs set narration_language=fr verbosity=2`. Do/Say-wrapped text remains story input and is never interpreted as an RCS command.
+- The adapter uses `state.rp_aice_rcs` for validated preferences and the host's `state.message` for command acknowledgments. It preserves unrelated state and does not write memory, story cards, fictional state or generation settings.
+- **Important:** the official API documents a host error banner when a script stops the input hook. RCS uses that documented stop mechanism for standalone commands to avoid advancing the fiction. The banner may appear even for a successful setting change. Save and check `/rcs show` and `/rcs export`; verify that the host actually retains the settings after stopping. If not, use the manual AI Instructions route instead. Cancellation, storage across stops, undo/retry and branching require native testing.
+- The Context hook adds a tagged response-preference block only if it can fit within `info.maxChars`. It never removes story history or changes native limits to make room. If the limit is missing or there is not enough space, the adapter leaves the original context untouched and reports the skipped injection. Use the manual configuration route when the active context is routinely full.
+- Pending one-turn settings are consumed only after an eligible ordinary player input, successful context injection and a nonempty output. Commands, other OOC inputs, insufficient context and AI-only Continue do not consume them. Retry or undo behavior is host-dependent; use a saved restore command if state and accepted history diverge.
+
+Source: [AI Dungeon official Scripting API](https://help.aidungeon.com/scripting). The isolated hook simulations exercise the documented interface, not the live native runtime. This is an experimental alpha adapter.
+
+### RedLine — System Forge / Guidelines
+
+Based on the creator-provided RedLine editor guide (December 2026), a story's Pro Prompt Guideline accepts up to 20,000 tokens, and Basic Story prompt accepts approximately 30,000 tokens shared with the other sections. The AI Reminder is re-read every reply; the Output Reminder is limited to 100 tokens. The full RCS model-mediated block belongs in a Guidelines instruction field, not the short Output Reminder.
+
+1. In Pro, append the existing [complete instruction block](prompts/Response%20Control%20System%20V0.3.0-alpha%20-%20Model-mediated%20instructions.txt) to Prompt Guideline. In Basic, place it in the Guidelines section. Retain the story's existing canon and instructions.
+2. For reuse, create a custom System Forge module titled `Response Control System`, choose a relevant category and set its injection target to Guidelines; paste the same complete block as its template. Preview the resulting instructions, check the token meter, and use only one active RCS block. RedLine's native module editor can export its own JSON; the schema of that export has not been supplied, so this repository does not fabricate a native JSON file.
+3. Save and test play, then try the documented RCS commands in a fresh chat. Check that the instructions are included in the editor's per-message token breakdown. Do not assume the co-pilot's own editor settings govern story chat generation.
+
+This is model-mediated behavior, not an executable script or verified persistence mechanism. The full block retains all settings, profiles and commands; the offline configurator provides smaller, explicitly selected direct instructions when needed. Never duplicate the block in Guidelines and AI Reminder. Platform rating rules and native LLM settings remain authoritative. If the editor does not retain or activate the instructions, use a direct configuration snapshot instead.
 
 ## Quick start
 
@@ -283,10 +307,11 @@ Restore starts from defaults, applies supplied overrides and enables RCS. To res
 | RisuAI | Native always-active lorebook | Model-mediated history only. |
 | AICharacterCards | Numbered constant entry | Model-mediated history only; native import pending. |
 | Tipsy | Conditional World Book | Model-mediated only when triggered; no guaranteed continuous activation. |
-| Agnai, AI Dungeon, Character.AI | Manual instruction fields | Model-mediated history or manually maintained direct preferences. |
+| AI Dungeon | Experimental JavaScript scenario hooks, or manual AI Instructions | Namespaced scenario state where retained; manual fallback is model-mediated. |
+| Agnai, Character.AI, RedLine | Manual instruction fields | Model-mediated history or manually maintained direct preferences. |
 | SpicyChat, Caveduck | Direct instruction snapshots | Per-generation Director Mode or manually maintained User Note. |
 
-Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Version 0.3 adds a conditional Tipsy carrier and offline composer. The original full instruction contract remains available, and manual selected mode is explicitly partial. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
+Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Version 0.3 adds a conditional Tipsy carrier and offline composer. Version 0.4 adds experimental AI Dungeon scenario hooks and documents the RedLine Guidelines/System Forge route. The original full instruction contract remains available, and manual selected mode is explicitly partial. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
 
 When history is truncated or author metadata is unavailable, preference reconstruction may be incomplete. Restore from a known export rather than assuming permanent memory. The model may misunderstand a setting or deviate from requested length and formatting.
 
@@ -296,4 +321,4 @@ Normal roleplay is always free-form. Canon, player agency, creator constraints a
 
 RCS is maintained as part of the RP-AICE Suite. Report problems through GitHub Issues with the platform, RCS version, model if relevant, exact command, expected result and observed result. Remove personal data and private chat content.
 
-Native import files belong in exports; reusable manual text is in prompts, the standalone configurator is in tools, and development sources and tests remain separate. Build with `python src/build.py`; test with `node tests/test.js`, `python tests/test_lua.py`, `python tests/test_additional.py`, `python tests/test_platforms.py`, and `node tests/test_manual.js`. CI checks all generated exports and manual assets for reproducibility. Versioning uses semantic versioning with alpha/beta suffixes. No license has been selected; no additional redistribution or relicensing rights are implied.
+Native import files and complete native editor-tab scripts belong in exports; reusable manual text is in prompts, the standalone configurator is in tools, and development sources and tests remain separate. Build with `python src/build.py`; test with `node tests/test.js`, `python tests/test_lua.py`, `python tests/test_additional.py`, `python tests/test_platforms.py`, `node tests/test_manual.js`, and `node tests/test_aidungeon.js`. CI checks all generated exports and manual assets for reproducibility. Versioning uses semantic versioning with alpha/beta suffixes. No license has been selected; no additional redistribution or relicensing rights are implied.

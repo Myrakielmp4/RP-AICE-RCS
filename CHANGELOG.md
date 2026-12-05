@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0-alpha
+
+- Add an experimental executable AI Dungeon adapter for Library, Input, Context and Output tabs, reusing the 51-setting engine and eight profiles.
+- Keep preferences in a namespaced scenario state, handle standalone commands without intentional story advancement, and preserve other state and notices. Host stop banners and persistence remain native-test limitations.
+- Inject only when the complete preference block fits the reported context budget; preserve story content and pending overrides otherwise. Add isolated-hook regression tests to CI.
+- Document RedLine Guidelines and System Forge module installation using the existing full prompt. No invented module JSON or executable runtime.
+- Preserve all seven earlier exports and the offline composer without changes.
+
 ## 0.3.0-alpha
 
 - Add a native-format Tipsy conditional World Book; retain the full semantic contract and disclose temporary activation.
