@@ -67,3 +67,7 @@ build_aidungeon(OUT, config, W)
 # ChatterUI native lorebook carrier (v0.10.0 import schema).
 from chatterui import build_chatterui
 build_chatterui(OUT, ent)
+
+# CrushOn native World Card v1.0 import carrier.
+from crushon import build_crushon
+build_crushon(OUT, ent)

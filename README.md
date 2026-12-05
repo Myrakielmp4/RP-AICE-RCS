@@ -1,6 +1,6 @@
 # RP-AICE — Response Control System (RCS)
 
-**v0.5.0-alpha · 51 settings · 8 profiles**
+**v0.6.0-alpha · 51 settings · 8 profiles**
 
 RCS is an optional cross-platform module for AI roleplay. Customize response length, descriptive precision, immersion, OOC (out-of-character communication), pacing, languages, writing styles, mature themes and the presentation of existing game mechanics directly from chat.
 
@@ -23,6 +23,7 @@ Use only the native export intended for your platform, or the documented manual 
 | Tipsy | World Book JSON (conditional) | Import into World Book; activate with an RCS command. Not always active. |
 | AI Dungeon | Four scenario scripting tabs (experimental) | Paste the matching Library, Input, Context and Output scripts; see the native integration below. |
 | ChatterUI 0.10.0+ | Native lorebook JSON | Import the ChatterUI book from Data Sources → Lorebooks; activate it for the intended chat. |
+| CrushOn | Native World Card v1.0 JSON | Import a standalone Rules card, or merge its rule into an existing world before importing. See the dedicated instructions below. |
 
 The intended distribution location is `exports/<platform>/`. The current files are alpha candidates, pending real platform import and runtime tests. Each is standalone, with no external runtime dependencies. Do not combine RCS variants within one conversation. Verify coexistence with other scripts that modify the same context field.
 
@@ -76,11 +77,37 @@ The restore command is for an installed RCS module. The other modes generate dir
 | HammerAI | For a character you own, append the full block or a direct snapshot to System Prompt, retaining the existing base prompt. The documented lorebook import is keyword-based; constant activation has not been verified, so prefer the explicit instruction field. |
 | Talemate | Create or edit a scene-specific Writing Style template and choose it in World Editor → Scene → Settings (or the scene header). Use direct presentation preferences, not RCS command parsing. Director Instructions may guide the director separately if needed; they are not a guarantee of application to each actor or narrator. Do not edit sampler settings or replace task-specific system prompts. |
 
+| TavernAI 2 | In the active chat Prompt Manager, create an enabled System prompt item named RCS, paste the full instruction block and leave it unconditional. Use the existing role mappings and preserve CHAT and CARD PROMPTS nodes. Preview the final prompt before generating. This is a model-mediated item, not an executable PM Script or Macro. |
+| CharSnap | Append the full block (or a compact direct snapshot when space is limited) to the Always Active System Prompt. Use one RCS installation, preserve character instructions and verify activation in chat. Attachments/lorebooks require triggers; they are not a permanent replacement. |
+| AI Revival | Add a direct snapshot to the appropriate custom or project instructions, preserving other instructions. For an owned roleplay persona, its post-history/additional instructions are an alternative. Do not use global custom instructions unless RCS is intended for all chats. Changing instructions can invalidate part of the chat cache; no lorebook import or executable command handling is assumed. |
+| anime.gf | Use Custom Instructions in the chat settings where available. Paste a direct snapshot with the offline composer and preserve other instructions. Confirm field capacity and scope in the actual editor. No independent native script or constant lorebook importer is claimed. |
+
 Tipsy's JSON upload control is documented in its [creator editor](https://tipsychat.ai/create); its three-field entry layout is based on the [community format reference](https://spicychatrae.github.io/tipsy/beginners-guide/tipsy-json-guide.html), not an independently tested native import. Other source references: [Agnai vocabulary](https://agnai.guide/docs/vocabulary/), [AI Dungeon Plot settings](https://help.voyage.io/understanding-settings), [AI Dungeon scripting](https://help.voyage.io/scripting), [SpicyChat Director Mode](https://docs.spicychat.ai/product-guides/director-mode), [SpicyChat lorebooks](https://support.spicychat.ai/support/solutions/articles/153000260673-lorebooks), [Caveduck chat settings](https://docs.caveduck.io/en/articles/-Chat-Room-Settings-69acecf4), [Character.AI definition](https://support.character.ai/hc/en-us/articles/50609183646875-5-Character-Definition), [Character.AI lorebook import](https://support.character.ai/hc/en-us/articles/54347105439515-Importing-Lorebooks). Field limits and behavior can change; native testing remains required.
 
 Additional platform references: [FictionLab chat instructions](https://fictionlab.gitbook.io/fictionlab/getting-started/chatting-page), [scenario instructions](https://fictionlab.gitbook.io/fictionlab/detailed-guides/custom-scenario-instructions), [DreamGen scenario style](https://dreamgen.com/blog/articles/standout-dreamgen-scenarios-may-2026), [DreamGen native Instruction](https://dreamgen.com/tools/ai-story-generator), [HammerAI creator editor](https://www.hammerai.com/create), [Talemate scene writing style](https://vegu-ai.github.io/talemate/user-guide/scene-header/), [Talemate director instructions](https://vegu-ai.github.io/talemate/user-guide/world-editor/scene/direction/). These are documented instruction surfaces, not native runtime tests. Harpy's official model-control guide was not accessible for full verification; its custom-prompt route remains a candidate rather than a qualified installation.
 
+Further sources: [TavernAI 2 Prompt Manager](https://github.com/TavernAI/TavernAI/blob/main/docs-site/docs/docs/prompt-manager.md), [PM Scripts](https://github.com/TavernAI/TavernAI/blob/main/docs-site/docs/docs/pm-scripts.md), [Macros](https://github.com/TavernAI/TavernAI/blob/main/docs-site/docs/docs/macros.md), [CharSnap chat](https://charsnap.gitbook.io/charsnap/basics-for-everyone/chatting), [AI Revival custom instructions and cache](https://ai-revival.com/guides/plans-limits-and-credits), [AI Revival card import](https://ai-revival.com/guides/import-character-cards), [anime.gf chat settings](https://docs.anime.gf/chat-settings). These document instruction surfaces rather than tested RCS runtime integrations. TavernAI 2 supports browser PM Scripts and server-side Macros, but an executable RCS adapter still needs qualification of author metadata, state and command interception. The indexed CharSnap and anime.gf docs identify the named fields; their full pages were not accessible during qualification, so the exact limits and configuration scopes remain unverified.
+
+Moescape is a candidate for direct instructions only if the active System Prompt can accept appended custom text without replacing the existing prompt; its [System Prompt guide](https://docs.moescape.ai/tavern-chatbot-guide/system-prompt) confirms prompt presets and its [Lorebook guide](https://docs.moescape.ai/tavern-chatbot-guide/lorebook) confirms keyword activation. Neither is sufficient evidence of a reusable constant RCS book, and no new native export is claimed for Moescape.
+
 Other RP-AICE platforms without a qualified instruction surface or import/runtime contract remain unverified. Backyard AI's [official site](https://backyard.ai/docs/creating-characters/lorebooks) reports that it has shut down; no active service adapter is claimed.
+
+### CrushOn — native World Card
+
+Use [the CrushOn export](exports/CrushOn/Response%20Control%20System%20V0.6.0-alpha%20-%20CrushOn%20World%20Card.json). It follows the official [World Card Guides](https://aiwiki.crushon.ai/wiki/World_Card_Guides) documented import schema, not the backend-shaped fixture in the open World Card converter repository. It includes a single Rules note with Always-on activation and the full semantic RCS contract. Priority 3 is the documented ordinary priority; preserve higher-priority canon. No account IDs, visibility, rating or publication action is embedded.
+
+1. Choose World Card → Import From File and select the JSON. Review the imported Rules note, its complete body and Always-on setting.
+2. Save privately for initial testing, choose any required cover/tags in the editor, and attach it to the intended character or chat. The official guide documents an Ultra-model requirement for using World Cards in chat; check current availability.
+3. **Only one World Card can be attached per chat.** Do not replace an existing world with a standalone RCS card. Instead append the RCS note to the existing Rules category manually, or merge the two native import files locally as described below.
+4. Check the active-note indicator under ordinary replies and after standalone RCS commands. The platform may skip whole notes when the runtime budget is insufficient. A constant note is not a guarantee of injection. The long note is deliberately atomic to avoid silently loading a partial command contract; if it does not fit, use direct manual instructions in an independently supported field instead, or choose fewer direct preferences. Do not remove canon to make room.
+
+For existing worlds stored in the same documented native v1.0 import format, the dependency-free local [merge tool](tools/merge_crushon.py) preserves world metadata, all categories and existing entries:
+
+```bash
+python tools/merge_crushon.py existing-world.json "exports/CrushOn/Response Control System V0.6.0-alpha - CrushOn World Card.json" combined-world.json
+```
+
+The output path must not already exist. Re-merging the identical RCS rule is idempotent; conflicting or duplicate RCS notes are rejected. The helper does not import, publish, convert backend fixtures, contact the service or modify the original files. For worlds available only in the online editor, add the rule manually instead. No native export availability is assumed. Live imports, note-size capacity, persistence and actual model adherence remain untested.
 
 ### ChatterUI — native constant lorebook
 
@@ -319,14 +346,15 @@ Restore starts from defaults, applies supplied overrides and enables RCS. To res
 | SillyTavern and compatible importers | Constant World Info entry | Model-mediated history only; no executable STscript. |
 | RisuAI | Native always-active lorebook | Model-mediated history only. |
 | ChatterUI | Native constant lorebook | Model-mediated history only; entry requires sufficient context. |
+| CrushOn | Native Always-on World Card | Model-mediated history only; one card per chat and runtime budget limits. |
 | AICharacterCards | Numbered constant entry | Model-mediated history only; native import pending. |
 | Tipsy | Conditional World Book | Model-mediated only when triggered; no guaranteed continuous activation. |
 | AI Dungeon | Experimental JavaScript scenario hooks, or manual AI Instructions | Namespaced scenario state where retained; manual fallback is model-mediated. |
-| Agnai, Character.AI, RedLine, FictionLab, DreamGen, HammerAI | Manual instruction fields | Model-mediated history or manually maintained direct preferences. |
+| Agnai, Character.AI, RedLine, FictionLab, DreamGen, HammerAI, TavernAI 2, CharSnap, AI Revival, anime.gf | Manual instruction fields | Model-mediated history or manually maintained direct preferences; field support varies. |
 | Talemate | Scene writing-style template | Manually maintained scene preferences; no command parser. |
 | SpicyChat, Caveduck | Direct instruction snapshots | Per-generation Director Mode or manually maintained User Note. |
 
-Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Version 0.3 adds a conditional Tipsy carrier and offline composer. Version 0.4 adds experimental AI Dungeon scenario hooks and documents the RedLine Guidelines/System Forge route. Version 0.5 adds ChatterUI's constant-entry format, an optional compact direct-instruction mode and four additional documented manual routes. The original full instruction contract remains available, and manual selected mode is explicitly partial. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
+Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Version 0.3 adds a conditional Tipsy carrier and offline composer. Version 0.4 adds experimental AI Dungeon scenario hooks and documents the RedLine Guidelines/System Forge route. Version 0.5 adds ChatterUI's constant-entry format, an optional compact direct-instruction mode and four additional documented manual routes. Version 0.6 adds the CrushOn native import format and a conflict-safe offline merger, and documents additional manual instruction routes. The original full instruction contract remains available, and manual selected mode is explicitly partial. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
 
 When history is truncated or author metadata is unavailable, preference reconstruction may be incomplete. Restore from a known export rather than assuming permanent memory. The model may misunderstand a setting or deviate from requested length and formatting.
 
@@ -336,4 +364,4 @@ Normal roleplay is always free-form. Canon, player agency, creator constraints a
 
 RCS is maintained as part of the RP-AICE Suite. Report problems through GitHub Issues with the platform, RCS version, model if relevant, exact command, expected result and observed result. Remove personal data and private chat content.
 
-Native import files and complete native editor-tab scripts belong in exports; reusable manual text is in prompts, the standalone configurator is in tools, and development sources and tests remain separate. Build with `python src/build.py`; test with `node tests/test.js`, `python tests/test_lua.py`, `python tests/test_additional.py`, `python tests/test_platforms.py`, `node tests/test_manual.js`, `node tests/test_aidungeon.js`, and `python tests/test_chatterui.py`. CI checks all generated exports and manual assets for reproducibility. Versioning uses semantic versioning with alpha/beta suffixes. No license has been selected; no additional redistribution or relicensing rights are implied.
+Native import files and complete native editor-tab scripts belong in exports; reusable manual text is in prompts, the standalone configurator is in tools, and development sources and tests remain separate. Build with `python src/build.py`; test with `node tests/test.js`, `python tests/test_lua.py`, `python tests/test_additional.py`, `python tests/test_platforms.py`, `node tests/test_manual.js`, `node tests/test_aidungeon.js`, `python tests/test_chatterui.py`, and `python tests/test_crushon.py`. CI checks all generated exports and manual assets for reproducibility. Versioning uses semantic versioning with alpha/beta suffixes. No license has been selected; no additional redistribution or relicensing rights are implied.

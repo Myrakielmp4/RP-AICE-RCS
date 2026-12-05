@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0-alpha
+
+- Add the documented CrushOn World Card v1.0 import format with a single Always-on Rules note and the complete semantic contract.
+- Add a dependency-free local merger for an existing native World Card, preserving the original content and refusing duplicates, conflicts and output overwrites. Include structural, semantic-parity and merge regression tests in CI.
+- Document TavernAI 2, CharSnap, AI Revival and anime.gf instruction routes, with explicit qualification limits. Moescape remains a candidate pending verification of editable instruction fields.
+- Preserve all prior exports and all 51 settings and eight profiles. Native runtime validation remains pending.
+
 ## 0.5.0-alpha
 
 - Add a ChatterUI v0.10.0 native constant lorebook, preserving the full semantic RCS contract.

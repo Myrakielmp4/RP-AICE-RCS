@@ -32,3 +32,4 @@ jobs:
       - run: node tests/test_manual.js
       - run: node tests/test_aidungeon.js
       - run: python tests/test_chatterui.py
+      - run: python tests/test_crushon.py
