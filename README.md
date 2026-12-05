@@ -1,6 +1,6 @@
 # RP-AICE — Response Control System (RCS)
 
-**v0.2.0-alpha · 51 settings · 8 profiles**
+**v0.3.0-alpha · 51 settings · 8 profiles**
 
 RCS is an optional cross-platform module for AI roleplay. Customize response length, descriptive precision, immersion, OOC (out-of-character communication), pacing, languages, writing styles, mature themes and the presentation of existing game mechanics directly from chat.
 
@@ -10,7 +10,7 @@ RCS is part of the RP-AICE Suite and is independent of characters, worlds and sc
 
 ## Installation
 
-Use only the native export intended for your platform.
+Use only the native export intended for your platform, or the documented manual instruction route if native imports are not supported.
 
 | Platform | File type | Installation |
 |---|---|---|
@@ -20,6 +20,7 @@ Use only the native export intended for your platform.
 | SillyTavern | World Info JSON | Import World Info and activate it for the intended chat or character. |
 | RisuAI | Native v1 lorebook JSON | Import in the character or global lorebook editor; verify Always Active is enabled. |
 | AICharacterCards | Numbered lorebook JSON | Candidate for the RP-AICE AICharacterCards import format; verify the constant entry is retained. |
+| Tipsy | World Book JSON (conditional) | Import into World Book; activate with an RCS command. Not always active. |
 
 The intended distribution location is `exports/<platform>/`. The current files are alpha candidates, pending real platform import and runtime tests. Each is standalone, with no external runtime dependencies. Do not combine RCS variants within one conversation. Verify coexistence with other scripts that modify the same context field.
 
@@ -34,24 +35,51 @@ The existing SillyTavern export is also a candidate for platforms that document 
 | Character Agent | Settings → Manage Lorebooks → Import File | Verify the book is attached and always active. |
 | Chub AI | Lorebook import using compatible World Info JSON where available | Verify Constant and the full content are retained; otherwise create a constant entry from the existing content. |
 | Mega Nova | Character Studio → Lorebook import | Verify constant activation and full content; the format is documented, but retention is not yet tested. |
+| Character Tavern | Studio → Lorebook → Import lorebook | The documented importer preserves Constant; verify the full entry and enable it for the chat. |
+| CharacterVault | Lorebook Vault → Import JSON | Import SillyTavern World Info; verify the constant entry and link to a character/chat. |
+| WyvernChat | Lorebooks → Import Lorebook | Check import compatibility, constant activation and available context. |
 
-These routes are compatibility candidates, not verified native runtime integrations. Documentation: [Rin Chat](https://rin.chat/guide/lorebooks/), [CharTale](https://chartale.app/import/lorebook), [Character Agent](https://characteragent.ai/guides/world-builder/), [Chub](https://docs.chub.ai/docs/advanced-setups/lorebooks), [Mega Nova](https://docs.meganova.ai/character-studio/character-features/lorebooks). RisuAI's native format is based on [its import/export implementation](https://github.com/kwaroran/Risuai/blob/main/src/ts/process/lorebook.svelte.ts).
+These routes are compatibility candidates, not verified native runtime integrations. Documentation: [Rin Chat](https://rin.chat/guide/lorebooks/), [CharTale](https://chartale.app/import/lorebook), [Character Agent](https://characteragent.ai/guides/world-builder/), [Chub](https://docs.chub.ai/docs/advanced-setups/lorebooks), [Mega Nova](https://docs.meganova.ai/character-studio/character-features/lorebooks). Additional documentation: [Character Tavern imports](https://character-tavern.com/changelog?page=3), [CharacterVault editor](https://vault.charactervault.app/docs/features/lorebook-editor), [CharacterVault import](https://vault.charactervault.app/docs/features/lorebook-vault), [WyvernChat lorebooks](https://wiki.wyvern.chat/Features/Lorebooks). RisuAI's native format is based on [its import/export implementation](https://github.com/kwaroran/Risuai/blob/main/src/ts/process/lorebook.svelte.ts).
 
 For every model-mediated carrier, the single always-active entry must fit within the available lorebook budget (the original semantic export suggests 3000 tokens; actual tokenizer and host limits vary). If the platform strips always-active entries, truncates the text, or requires keywords on every turn, do not claim continuous RCS support. A model-mediated entry cannot enforce command parsing or store settings outside the visible history.
 
-### Platforms without a verified reusable carrier
+### Platform-specific installation
 
-Agnai, Tipsy, SpicyChat and Character.AI require separate qualification of always-active instructions and available field lengths; keyword-only lorebooks are not a substitute. AI Dungeon has scripting hooks, but its command interception and no-story-advance behavior need a separate adapter and real testing. RedLine and the other RP-AICE platforms remain unqualified. Where a platform provides a persistent instruction field with enough capacity, a creator may manually copy the semantic contract from the SillyTavern entry's `content` value, **without replacing existing character instructions**. This is a manual fallback, not an importable book or verified integration. If the full contract does not fit, do not truncate it silently.
+The full [model-mediated instruction block](prompts/Response%20Control%20System%20V0.3.0-alpha%20-%20Model-mediated%20instructions.txt) retains all 51 settings, eight profiles and chat commands. It is a copy/paste asset, not a native import file. Add it to the relevant instruction field without replacing the existing character or scenario instructions. Check the actual remaining capacity and the model's active context.
+
+For smaller fields or platforms that accept only per-reply instructions, use the [offline configurator](tools/rcs-configurator.html). Download the HTML file and open it locally in a browser; no server, network access, account credentials or dependencies are required. The file is not a bot platform import.
+
+1. Choose one of the eight profiles.
+2. Enter optional overrides such as `verbosity=2 narration_language=fr ooc=0`.
+3. Choose direct instructions, SpicyChat Director Mode, or a full RCS restore command.
+4. Choose all 51 settings or only the selected preset and explicitly overridden keys. In selected mode, unlisted preferences remain governed by existing instructions and model defaults.
+5. Set the actual remaining character budget, or use 0 if no limit is imposed. The composer refuses oversized output rather than silently truncating it.
+6. Copy the result into the corresponding platform field or chat control.
+
+The restore command is for an installed RCS module. The other modes generate direct model-facing preferences; they do not install command parsing, persist settings independently or automatically implement `/rcs once`. Replace the previous manual RCS block rather than stacking conflicting configurations.
+
+| Platform | Installation and limitations |
+|---|---|
+| Tipsy | Import the [Tipsy World Book](exports/Tipsy/Response%20Control%20System%20V0.3.0-alpha%20-%20Tipsy%20World%20Book.json) using World Book → Upload JSON. This is a **conditional** keyword-triggered carrier, not an always-active book. Use a standalone RCS command to activate it; restore from a saved command if the book/history is no longer visible. For a persistent model-mediated installation, append the complete instruction block to the character's Instructions/Personality or story Background, where capacity permits. Use one method, not both. |
+| Agnaistic (Agnai) | Append the full block to the Insert/Depth Prompt or suitable existing character post-history instruction. Verify the prompt template actually includes it and that it does not replace other instructions. Memory books are keyword-triggered; do not treat them as always active. |
+| AI Dungeon | In the Adventure or Scenario Plot settings, append the full block to AI Instructions. Use Story mode for a standalone OOC command if testing model-mediated commands; the host may still store an action or generate text. Prefer updating a direct configuration snapshot in AI Instructions when no story advancement is required. No executable RCS adapter is shipped yet: the official script API documents a visible error when stopping generation in the input hook, so cancellation and state retention need real native qualification. |
+| SpicyChat | Choose Director Mode in the configurator, preferably a selected scope with a small number of important preferences. Append the resulting `/cmd` line to a normal RP message on a separate line. It is a direct instruction for generation, not a persistent RCS command or hard token setting. Repeat when needed; do not assume future replies retain it. Keyword lorebooks are not a permanent replacement. |
+| Caveduck | Choose a direct instruction and selected scope, then paste it into + → Player → User Note, preserving existing notes. The standard shared limit for Persona, User Note and active Widget is 2,500 characters (expandable to 4,000); enter the actual remaining budget. Do not copy all settings if they do not fit. |
+| Character.AI | For your own character, append the full block or a direct instruction to Definition (documented field maximum 32,000 characters, not a guarantee of effective context). Character.AI lorebooks use keywords only, even when the imported book was constant, so the shared World Info is not an always-active alternative. Platform rules and filtering remain in force. |
+
+Tipsy's JSON upload control is documented in its [creator editor](https://tipsychat.ai/create); its three-field entry layout is based on the [community format reference](https://spicychatrae.github.io/tipsy/beginners-guide/tipsy-json-guide.html), not an independently tested native import. Other source references: [Agnai vocabulary](https://agnai.guide/docs/vocabulary/), [AI Dungeon Plot settings](https://help.voyage.io/understanding-settings), [AI Dungeon scripting](https://help.voyage.io/scripting), [SpicyChat Director Mode](https://docs.spicychat.ai/product-guides/director-mode), [SpicyChat lorebooks](https://support.spicychat.ai/support/solutions/articles/153000260673-lorebooks), [Caveduck chat settings](https://docs.caveduck.io/en/articles/-Chat-Room-Settings-69acecf4), [Character.AI definition](https://support.character.ai/hc/en-us/articles/50609183646875-5-Character-Definition), [Character.AI lorebook import](https://support.character.ai/hc/en-us/articles/54347105439515-Importing-Lorebooks). Field limits and behavior can change; native testing remains required.
+
+RedLine and other RP-AICE platforms without a qualified instruction surface or import/runtime contract remain unverified. Backyard AI's [official site](https://backyard.ai/docs/creating-characters/lorebooks) reports that it has shut down; no active service adapter is claimed.
 
 ## Quick start
 
-After installing RCS, send a standalone message:
+After installing an executable or model-mediated command-capable RCS module, send a standalone message:
 
 ```text
 /rcs profile immersive
 ```
 
-Continue roleplaying normally. No commands are required on ordinary turns.
+Continue roleplaying normally. No commands are required on ordinary turns when the module remains active. Tipsy's conditional carrier and direct manual instructions have the separate behavior documented above.
 
 For shorter but precise responses, without unsolicited OOC:
 
@@ -75,7 +103,7 @@ The override applies to the next ordinary roleplay turn, not the command acknowl
 
 ## Commands
 
-Commands are standalone player-authored messages, case-insensitive. Do not embed them in quoted dialogue or mixed roleplay. Commands must not advance the story, fictional time or game state.
+For installed command-capable modules, commands are standalone player-authored messages, case-insensitive. Do not embed them in quoted dialogue or mixed roleplay. Commands must not advance the story, fictional time or game state.
 
 | Command | Effect |
 |---|---|
@@ -254,8 +282,11 @@ Restore starts from defaults, applies supplied overrides and enables RCS. To res
 | SillyTavern and compatible importers | Constant World Info entry | Model-mediated history only; no executable STscript. |
 | RisuAI | Native always-active lorebook | Model-mediated history only. |
 | AICharacterCards | Numbered constant entry | Model-mediated history only; native import pending. |
+| Tipsy | Conditional World Book | Model-mediated only when triggered; no guaranteed continuous activation. |
+| Agnai, AI Dungeon, Character.AI | Manual instruction fields | Model-mediated history or manually maintained direct preferences. |
+| SpicyChat, Caveduck | Direct instruction snapshots | Per-generation Director Mode or manually maintained User Note. |
 
-Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
+Local JS and Lua simulations, JSON and archive integrity checks passed for the initial exports. Additional carriers preserve the exact semantic contract, all 51 settings and all eight profiles; the original four exports remain unchanged at v0.1.0-alpha. Version 0.3 adds a conditional Tipsy carrier and offline composer. The original full instruction contract remains available, and manual selected mode is explicitly partial. Native imports, actual platform runtime behavior, coexistence with other modules and model adherence remain unverified.
 
 When history is truncated or author metadata is unavailable, preference reconstruction may be incomplete. Restore from a known export rather than assuming permanent memory. The model may misunderstand a setting or deviate from requested length and formatting.
 
@@ -265,4 +296,4 @@ Normal roleplay is always free-form. Canon, player agency, creator constraints a
 
 RCS is maintained as part of the RP-AICE Suite. Report problems through GitHub Issues with the platform, RCS version, model if relevant, exact command, expected result and observed result. Remove personal data and private chat content.
 
-Native import files belong in exports; development sources, generators, tests and documentation remain separate. Versioning uses semantic versioning with alpha/beta suffixes. No license has been selected; no additional redistribution or relicensing rights are implied.
+Native import files belong in exports; reusable manual text is in prompts, the standalone configurator is in tools, and development sources and tests remain separate. Build with `python src/build.py`; test with `node tests/test.js`, `python tests/test_lua.py`, `python tests/test_additional.py`, `python tests/test_platforms.py`, and `node tests/test_manual.js`. CI checks all generated exports and manual assets for reproducibility. Versioning uses semantic versioning with alpha/beta suffixes. No license has been selected; no additional redistribution or relicensing rights are implied.

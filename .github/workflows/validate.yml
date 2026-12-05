@@ -24,7 +24,9 @@ jobs:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y liblua5.4-0
       - run: python src/build.py
-      - run: git diff --exit-code -- exports src/config.json
+      - run: git diff --exit-code -- exports prompts tools src/config.json
       - run: node tests/test.js
       - run: python tests/test_lua.py
       - run: python tests/test_additional.py
+      - run: python tests/test_platforms.py
+      - run: node tests/test_manual.js

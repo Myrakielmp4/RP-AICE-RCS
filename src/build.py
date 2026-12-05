@@ -55,3 +55,7 @@ print('parameters',len(D),'profiles',len(profiles),'SP instructions chars',len(s
 # Additional model-mediated carriers, reusing the complete validated contract.
 from additional import build_additional
 build_additional(OUT, ent)
+
+# Conditional import and offline/manual configuration assets.
+from portable import build_portable
+build_portable(OUT, ent, config, W)

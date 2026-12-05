@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP-AICE — RCS Configurator</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.5 system-ui,sans-serif}body{max-width:880px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.55rem;margin-bottom:.3rem}h2{font-size:1.1rem}p{margin:.5rem 0 1rem}fieldset{border:1px solid #8886;border-radius:10px;padding:14px;margin:16px 0}label{display:block;font-weight:600;margin:10px 0 4px}select,input,textarea,button{box-sizing:border-box;font:inherit;width:100%;padding:9px;border:1px solid #8888;border-radius:6px}textarea{min-height:110px;resize:vertical}button{width:auto;margin:8px 8px 8px 0;cursor:pointer}#output{min-height:200px;font-family:ui-monospace,monospace;font-size:.88rem}#status{font-size:.92rem;min-height:2em}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:7px;vertical-align:top;border-bottom:1px solid #8884}td:first-child{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}small{display:block;color:inherit;opacity:.8}.note{border-left:3px solid #888;padding-left:12px}a{color:inherit}
+</style>
+</head>
+<body>
+<h1>Response Control System</h1><p>RP-AICE · v0.3.0-alpha · 51 settings · 8 profiles</p>
+<p class="note">Offline prompt composer. RCS supplies presentation preferences, never changes native inference settings. No network, account access or automatic installation. Your platform and model retain their own limits.</p>
+<fieldset><legend>Configuration</legend>
+<label for="profile">Profile</label><select id="profile"></select>
+<label for="overrides">Custom settings (optional)</label><textarea id="overrides" placeholder="verbosity=2 narration_language=fr ooc=0"></textarea><small>Single line; separate key=value pairs with spaces. See reference below. Overrides replace profile values.</small>
+<label for="mode">Output type</label><select id="mode"><option value="instruction">Direct instruction — paste into an instruction field</option><option value="director">SpicyChat Director Mode — append to your message</option><option value="restore">RCS restore command — for an installed RCS module</option></select>
+<label for="scope">Manual instruction scope</label><select id="scope"><option value="all">All 51 settings</option><option value="selected">Only profile keys and explicit custom settings</option></select><small>Selected mode deliberately leaves all unlisted dimensions to existing instructions. Restore always restores all defaults plus the preset and overrides.</small>
+<label for="budget">Remaining character budget (0 = no imposed limit)</label><input id="budget" type="number" min="0" step="1" value="0"><small>Use the actual remaining space after existing character, persona or other instructions. Over-budget output is refused, never shortened automatically.</small>
+<button id="generate" type="button">Generate</button></fieldset>
+<label for="output">Result</label><textarea id="output" readonly></textarea><p id="status" role="status" aria-live="polite"></p><button id="copy" type="button" disabled>Copy result</button>
+<p>Use only one RCS instruction block at a time. When replacing a previous manual configuration, remove the old RCS block but preserve other instructions. Manual modes cannot implement chat commands, native storage or one-turn rollback by themselves. See the <a href="https://github.com/Myrakielmp4/RP-AICE-RCS#platform-specific-installation">manual</a> for installation.</p>
+<details><summary>Settings reference</summary><table><thead><tr><th>Key</th><th>Default</th><th>Values / meaning</th></tr></thead><tbody id="reference"></tbody></table></details>
+<script>
+__RCS_CODE__
+const $=id=>document.getElementById(id);
+for(const p of Object.keys(RCS_CONFIG.profiles)){const o=document.createElement('option');o.value=p;o.textContent=p==='adult'?'Adult (+18, permitted themes only)':p;$('profile').append(o);}
+for(const [k,v] of Object.entries(RCS_CONFIG.defaults)){
+ const row=document.createElement('tr');
+ let allowed=RCS_CONFIG.enums[k]?.join(' | ')??(RCS_CONFIG.languages.includes(k)?'Language tag / auto'+(k==='language'?'':' / inherit')+(k==='dialogue_language'?' / native':''):((k==='verbosity'||k==='pacing')?'1–5 / auto':'0–5 / auto'));
+ for(const val of [k,v,allowed+' — '+RCS_CONFIG.descriptions[k]]){const td=document.createElement('td');td.textContent=val;row.append(td);}
+ $('reference').append(row);
+}
+function refresh(){
+ const budget=$('budget').value===''?-1:Number($('budget').value);
+ const r=RCSManual.compile({profile:$('profile').value,overrides:$('overrides').value,mode:$('mode').value,scope:$('scope').value,budget});
+ $('output').value=r.text;$('copy').disabled=!r.ok;
+ $('status').textContent=r.ok?r.count+' settings; '+r.required+' characters.':r.error+(r.required?' Required: '+r.required+' characters.':'');
+}
+$('generate').addEventListener('click',refresh);
+for(const id of ['profile','mode','scope','budget','overrides'])$(id).addEventListener('input',refresh);
+$('copy').addEventListener('click',async()=>{if(!$('output').value)return;try{await navigator.clipboard.writeText($('output').value);$('status').textContent='Copied.';}catch(_){$('output').focus();$('output').select();$('status').textContent='Select and copy the result manually.';}});
+refresh();
+</script></body></html>
